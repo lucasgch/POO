@@ -9,6 +9,11 @@ classDiagram
         + adicionarProduto()
         + removerProduto()
     }
+    
+    class ItemVenda {
+        - id: int
+        - valor: double
+    }
  
     class Produto {
         - id: int
@@ -32,6 +37,7 @@ classDiagram
      - taxaPerc: double
      - diasFat: int
      + debitar(): String
+     + calcularCustoProcessamento(): double
  }
  
  class CartaoCredito {
@@ -43,9 +49,10 @@ class CartaoDebito {
 class Pix {    
 }
 
-Compra "0..*"--"1" Produto
+Compra "0..*">--"1" ItemVenda
+ItemVenda "0..*"o--"1" Produto
 Compra "1"--"1" Situacao
-Compra "1"--"1" MetodoPagamento
+Compra "1"o--"1" MetodoPagamento
 
 CartaoCredito --|> MetodoPagamento
 CartaoDebito --|> MetodoPagamento

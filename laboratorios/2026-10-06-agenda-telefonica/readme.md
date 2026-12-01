@@ -52,6 +52,18 @@ classDiagram
         + calculaMascara()
         + toString()
     }
+    class AgendaRepository{
+        <<interface>>
+        + cadastrar(Contato contato): boolean
+        + atualizar (Contato contato): boolean
+        + deletar (Contato contato): boolean
+        + buscar (Contato contato): Contato
+ }
+ class Arquivo {
+     
+ }
+    
+    Agenda o-- AgendaRepository
     Agenda "1" -- "0-N" Contato
     Contato "1" -- "N" Email
     Contato "1" -- "N" Telefone
