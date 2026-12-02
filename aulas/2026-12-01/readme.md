@@ -1,3 +1,4 @@
+```mermaid
 classDiagram
     class Compra {
         - id: int
@@ -67,3 +68,4 @@ classDiagram
     CartaoCredito --|> MetodoPagamento
     CartaoDebito --|> MetodoPagamento
     Pix --|> MetodoPagamento
+```
