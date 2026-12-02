@@ -41,7 +41,7 @@ classDiagram
         # taxaPerc: double
         # diasFat: int
         + debitar(valor: double)* String
-        + calcularCustoProcessamento(valor: double)* double
+        + calcularCustoProcessamento()* double
     }
 
     class CartaoCredito {
