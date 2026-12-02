@@ -6,6 +6,7 @@ classDiagram
         - situacao: Situacao
         - itens: ArrayList~ItemVenda~
         + adicionarItem(p: Produto, qtd: int): void
+        + atualizarItem(idItem: int, qtd: int): void
         + removerItem(idItem: int): void
         + calcularTotal(): double
     }
