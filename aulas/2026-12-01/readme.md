@@ -10,7 +10,7 @@ classDiagram
         + removerItem(idItem: int) void
         + calcularTotal() double
         + finalizarCompra(): String
-        + setMetodoPagamento(metodo: MetodoPagamento): void
+        + setMetodoPagamento(metodo: MetodoPagamento) void
     }
 
     class ItemVenda {
@@ -43,7 +43,7 @@ classDiagram
         # taxaPerc: double
         # diasFat: int
         + debitar(valor: double)* String
-        + calcularCustoProcessamento()* double
+        + calcularCustoProcessamento() double
         + calcularDataFaturamento(data: LocalDate) LocalDate
     }
 
@@ -54,14 +54,14 @@ classDiagram
     }
 
     class CartaoDebito {
-        + debitar(valor: double): String
-        + calcularCustoProcessamento(valor: double): double
+        + debitar(valor: double) String
+        + calcularCustoProcessamento(valor: double) double
     }
 
     class Pix {
         - chavePix: String
-        + debitar(valor: double): String
-        + calcularCustoProcessamento(valor: double): double
+        + debitar(valor: double) String
+        + calcularCustoProcessamento(valor: double) double
     }
 
     Compra "1" *-- "1..*" ItemVenda
