@@ -42,6 +42,7 @@ classDiagram
         # diasFat: int
         + debitar(valor: double)* String
         + calcularCustoProcessamento()* double
+        + calcularDataFaturamento(data: LocalDate): LocalDate
     }
 
     class CartaoCredito {
