@@ -1,60 +1,69 @@
-```mermaid
 classDiagram
-    
     class Compra {
         - id: int
         - metodo: MetodoPagamento
         - situacao: Situacao
-        - produtos: ArrayList<Produto>
-        + adicionarProduto()
-        + removerProduto()
+        - itens: ArrayList~ItemVenda~
+        + adicionarItem(p: Produto, qtd: int): void
+        + removerItem(idItem: int): void
+        + calcularTotal(): double
     }
-    
+
     class ItemVenda {
         - id: int
-        - valor: double
+        - quantidade: int
+        - valorUnitario: double
+        - produto: Produto
+        + calcularSubtotal(): double
     }
- 
+
     class Produto {
         - id: int
         - nome: String
         - valor: double
     }
- 
+
     class Situacao {
-    <<enumeration>>
-    emAnalise
-    efetivada
-    saiuParaEntrega
-    entregue
- }
- 
- class MetodoPagamento {
-     <<abstract>>
-     - descricao: String
-     - codigo: String
-     - taxaFixa: double
-     - taxaPerc: double
-     - diasFat: int
-     + debitar(): String
-     + calcularCustoProcessamento(): double
- }
- 
- class CartaoCredito {
- }
+        <<enumeration>>
+        EM_ANALISE
+        EFETIVADA
+        SAIU_PARA_ENTREGA
+        ENTREGUE
+    }
 
-class CartaoDebito {
-}
+    class MetodoPagamento {
+        <<abstract>>
+        # descricao: String
+        # codigo: String
+        # taxaFixa: double
+        # taxaPerc: double
+        # diasFat: int
+        + debitar(valor: double)* String
+        + calcularCustoProcessamento(valor: double)* double
+    }
 
-class Pix {    
-}
+    class CartaoCredito {
+        - parcelas: int
+        + debitar(valor: double): String
+        + calcularCustoProcessamento(valor: double): double
+    }
 
-Compra "0..*">--"1" ItemVenda
-ItemVenda "0..*"o--"1" Produto
-Compra "1"--"1" Situacao
-Compra "1"o--"1" MetodoPagamento
+    class CartaoDebito {
+        + debitar(valor: double): String
+        + calcularCustoProcessamento(valor: double): double
+    }
 
-CartaoCredito --|> MetodoPagamento
-CartaoDebito --|> MetodoPagamento
-Pix --|> MetodoPagamento
-```
+    class Pix {
+        - chavePix: String
+        + debitar(valor: double): String
+        + calcularCustoProcessamento(valor: double): double
+    }
+
+    Compra "1" *-- "1..*" ItemVenda
+    ItemVenda "0..*" o-- "1" Produto
+    Compra "0..*" --> "1" Situacao
+    Compra "0..*" o-- "1" MetodoPagamento
+
+    CartaoCredito --|> MetodoPagamento
+    CartaoDebito --|> MetodoPagamento
+    Pix --|> MetodoPagamento
