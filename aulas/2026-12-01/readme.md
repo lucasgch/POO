@@ -9,6 +9,8 @@ classDiagram
         + atualizarItem(idItem: int, qtd: int) void
         + removerItem(idItem: int) void
         + calcularTotal() double
+        + finalizarCompra(): String
+        + setMetodoPagamento(metodo: MetodoPagamento): void
     }
 
     class ItemVenda {
