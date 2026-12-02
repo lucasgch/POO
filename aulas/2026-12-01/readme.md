@@ -5,10 +5,10 @@ classDiagram
         - metodo: MetodoPagamento
         - situacao: Situacao
         - itens: ArrayList~ItemVenda~
-        + adicionarItem(p: Produto, qtd: int): void
-        + atualizarItem(idItem: int, qtd: int): void
-        + removerItem(idItem: int): void
-        + calcularTotal(): double
+        + adicionarItem(p: Produto, qtd: int) void
+        + atualizarItem(idItem: int, qtd: int) void
+        + removerItem(idItem: int) void
+        + calcularTotal() double
     }
 
     class ItemVenda {
@@ -16,7 +16,7 @@ classDiagram
         - quantidade: int
         - valorUnitario: double
         - produto: Produto
-        + calcularSubtotal(): double
+        + calcularSubtotal() double
     }
 
     class Produto {
@@ -42,13 +42,13 @@ classDiagram
         # diasFat: int
         + debitar(valor: double)* String
         + calcularCustoProcessamento()* double
-        + calcularDataFaturamento(data: LocalDate): LocalDate
+        + calcularDataFaturamento(data: LocalDate) LocalDate
     }
 
     class CartaoCredito {
         - parcelas: int
-        + debitar(valor: double): String
-        + calcularCustoProcessamento(valor: double): double
+        + debitar(valor: double) String
+        + calcularCustoProcessamento(valor: double) double
     }
 
     class CartaoDebito {
