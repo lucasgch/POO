@@ -9,7 +9,7 @@ classDiagram
         + atualizarItem(idItem: int, qtd: int) void
         + removerItem(idItem: int) void
         + calcularTotal() double
-        + finalizarCompra(): String
+        + finalizarCompra() String
         + setMetodoPagamento(metodo: MetodoPagamento) void
     }
 
@@ -35,6 +35,11 @@ classDiagram
         ENTREGUE
     }
 
+    class Debitavel {
+        <<interface>>
+        + debitar(valor: double) String
+    }
+
     class MetodoPagamento {
         <<abstract>>
         # descricao: String
@@ -42,26 +47,28 @@ classDiagram
         # taxaFixa: double
         # taxaPerc: double
         # diasFat: int
-        + debitar(valor: double) String
-        + calcularCustoProcessamento(valor: double) double
+        + processarPagamento(valor: double)* String
+        + calcularCustoProcessamento(valor: double)* double
         + calcularDataFaturamento(data: LocalDate) LocalDate
     }
 
     class CartaoCredito {
         - parcelas: int
-        + debitar(valor: double) String
+        + processarPagamento(valor: double) String
         + calcularCustoProcessamento(valor: double) double
     }
 
     class CartaoDebito {
-        + debitar(valor: double) String
+        + processarPagamento(valor: double) String
         + calcularCustoProcessamento(valor: double) double
+        + debitar(valor: double) String
     }
 
     class Pix {
         - chavePix: String
-        + debitar(valor: double) String
+        + processarPagamento(valor: double) String
         + calcularCustoProcessamento(valor: double) double
+        + debitar(valor: double) String
     }
 
     Compra "1" *-- "1..*" ItemVenda
@@ -72,4 +79,7 @@ classDiagram
     CartaoCredito --|> MetodoPagamento
     CartaoDebito --|> MetodoPagamento
     Pix --|> MetodoPagamento
+
+    CartaoDebito ..|> Debitavel
+    Pix ..|> Debitavel
 ```
