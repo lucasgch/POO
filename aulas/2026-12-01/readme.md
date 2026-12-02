@@ -42,8 +42,8 @@ classDiagram
         # taxaFixa: double
         # taxaPerc: double
         # diasFat: int
-        + debitar(valor: double)* String
-        + calcularCustoProcessamento(valor: double)* double
+        + debitar(valor: double) String
+        + calcularCustoProcessamento(valor: double) double
         + calcularDataFaturamento(data: LocalDate) LocalDate
     }
 
