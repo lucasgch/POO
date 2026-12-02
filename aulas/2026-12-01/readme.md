@@ -65,7 +65,6 @@ classDiagram
     }
 
     class Pix {
-        - chavePix: String
         + processarPagamento(valor: double) String
         + calcularCustoProcessamento(valor: double) double
         + debitar(valor: double) String
